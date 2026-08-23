@@ -119,6 +119,13 @@ function blobPath(c, pts) {
   c.closePath();
 }
 
+function scratch(w, h) {
+  const c = document.createElement('canvas');
+  c.width = Math.ceil(w);
+  c.height = Math.ceil(h);
+  return c;
+}
+
 function wedge(c, cx, cy, r, from, to) {
   c.beginPath();
   c.moveTo(cx, cy);
@@ -180,10 +187,16 @@ function drawArcs(c, R, rng, p) {
     const rings = rng.int(3, 7);
     const rot = a.rot === null ? rng.pick([0, Math.PI / 2, Math.PI, -Math.PI / 2]) : a.rot;
     const pool = rng.shuffle(p.colors);
+    // Each group is flattened on its own buffer first. A group of 7 rings drawn straight
+    // onto the sheet would multiply seven deep at the centre and come out near-black; this
+    // way the rings sit beside each other and only whole groups blend where they cross.
+    const buf = scratch(R.w, R.h);
+    const bc = buf.getContext('2d');
     for (let i = rings; i >= 1; i--) {
-      c.fillStyle = pool[i % pool.length];
-      wedge(c, cx, cy, (maxR * i) / rings, rot, rot + Math.PI);
+      bc.fillStyle = pool[i % pool.length];
+      wedge(bc, cx - R.x, cy - R.y, (maxR * i) / rings, rot, rot + Math.PI);
     }
+    c.drawImage(buf, R.x, R.y);
   }
 }
 
@@ -307,7 +320,7 @@ function drawRibbons(c, R, rng, p) {
    overlaps out of pastel and into mud. */
 const COMPOSITIONS = [
   { name: 'Truchet', draw: drawTruchet, blend: 'multiply', lift: 0.1 },
-  { name: 'Arcs', draw: drawArcs, blend: 'multiply', lift: 0.42 },
+  { name: 'Arcs', draw: drawArcs, blend: 'multiply', lift: 0.22 },
   { name: 'Blobs', draw: drawBlobs, blend: 'multiply', lift: 0.28 },
   { name: 'Horizon', draw: drawHills, blend: 'source-over', lift: 0 },
   { name: 'Grid', draw: drawBauhaus, blend: 'multiply', lift: 0.18 },
