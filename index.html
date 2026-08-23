@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>funtest — pastel poster maker</title>
+<meta name="description" content="A generative pastel poster maker. Reroll until you like one, then download it as a PNG.">
+<meta name="color-scheme" content="light">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="wrap">
+  <header class="masthead">
+    <h1>funtest</h1>
+    <p class="tagline">Every roll paints a poster that has never existed before. Keep the ones you like.</p>
+  </header>
+
+  <div class="stage">
+    <div class="frame">
+      <canvas id="poster" width="1600" height="2200" role="img" aria-label="A generated pastel poster"></canvas>
+    </div>
+  </div>
+
+  <p class="meta" id="meta" aria-live="polite"></p>
+
+  <div class="controls">
+    <button id="reroll" class="btn btn-primary" type="button">New poster</button>
+    <button id="download" class="btn" type="button">Download PNG</button>
+    <button id="share" class="btn" type="button">Copy link</button>
+  </div>
+
+  <p class="hint">Press <kbd>Space</kbd> to reroll. The link carries the seed, so any poster can be shared exactly as you found it.</p>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
